@@ -18,7 +18,7 @@ This project is tested with BrowserStack.
 **Loophalt** is a zero-dependency static security scanner that finds the holes
 in your code — hardcoded secrets, SQL injection, XSS, command injection, weak
 crypto and more — across **JavaScript/TypeScript, Python, Go, PHP, Ruby, Rust, C#
-and Dockerfiles, plus Terraform and Kubernetes manifests**. 182 rules, taint tracking, SARIF output — one Python file, no dependencies, no network calls.
+and Dockerfiles, plus Terraform and Kubernetes manifests**. 183 rules, taint tracking, SARIF output — one Python file, no dependencies, no network calls.
 It also explains *why* each finding matters, suggests a fix, and can print
 mechanical fix suggestions as diffs without ever touching your files.
 
@@ -547,6 +547,7 @@ That writes one object per rule with `id`, `languages`, `severity`,
 | <a name="rule-dock004"></a>DOCK004 | high | Remote script piped to shell / remote `ADD` in Dockerfile |
 | <a name="rule-dock005"></a>DOCK005 | medium | `sudo` installed in the container image |
 | <a name="rule-dock013"></a>DOCK013 | medium | Dockerfile `COPY . .` / `ADD . .` copies the whole build context (incl. `.env` / `.git`) into the image |
+| <a name="rule-dock016"></a>DOCK016 | high | Dockerfile `COPY`/`ADD` bakes a secret file (`.env`, private SSH key, `*.key`/`*.p12`/`*.pfx`, `credentials.json`) into the image |
 | <a name="rule-tmo001"></a>TMO001 | medium | Go `http.ListenAndServe` / `http.Server`, and Node `http.Server`, with no timeouts (Slowloris, app-level heuristic) |
 | <a name="rule-dock006"></a>DOCK006 | high | TLS verification disabled in Dockerfile (`curl -k`/`--insecure`, `wget --no-check-certificate`, `NODE_TLS_REJECT_UNAUTHORIZED=0`, `PYTHONHTTPSVERIFY=0`) |
 | <a name="rule-dock007"></a>DOCK007 | medium | World-writable `RUN chmod` (`777`/`0777`/`666`/`0666`) in Dockerfile |
